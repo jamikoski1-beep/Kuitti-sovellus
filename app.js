@@ -509,6 +509,10 @@ const THEMES = [
   ['teema-metsa', 'Metsä'], ['teema-meri', 'Meri'], ['teema-auringonlasku', 'Auringonlasku'],
   ['teema-tahtitaivas', 'Tähtitaivas'], ['teema-revontulet', 'Revontulet'], ['teema-vuoret', 'Vuoret'],
   ['teema-talvi', 'Talvi'], ['teema-kukkaniitty', 'Kukkaniitty'],
+  ['teema-jarvi', 'Järvi'], ['teema-sumu', 'Sumu'], ['teema-sade', 'Sade'],
+  ['teema-syksy', 'Syksy'], ['teema-nummi', 'Vihreät vuoret'], ['teema-majakka', 'Majakka'],
+  ['teema-kirsikka', 'Kirsikankukka'], ['teema-lintu', 'Lintu'], ['teema-kissa', 'Kissa'],
+  ['teema-meduusat', 'Meduusat'], ['teema-kaupunki', 'Kaupunki'], ['teema-avaruus', 'Avaruus'],
 ];
 const root = document.documentElement;
 

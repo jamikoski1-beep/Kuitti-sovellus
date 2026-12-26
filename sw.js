@@ -1,8 +1,8 @@
 // Kasvata SHELL-versiota aina, kun sovelluksen tiedostoja muutetaan:
 // muuten puhelimet jäävät käyttämään vanhaa versiota.
-const SHELL = 'kuitit-v8';
+const SHELL = 'kuitit-v9';
 const OCR = 'kuitit-ocr-v1'; // iso (~8 Mt), oma versionsa ettei sitä ladata turhaan
-const THEMES = 'kuitit-teemat-v1'; // isot taustakuvat (~1,3 Mt)
+const THEMES = 'kuitit-teemat-v1'; // isot taustakuvat (~3 Mt)
 
 const SHELL_FILES = [
   './', 'index.html', 'style.css', 'app.js', 'db.js', 'ocr.js', 'parse.js',
@@ -10,6 +10,10 @@ const SHELL_FILES = [
   'themes/metsa-pieni.webp', 'themes/auringonlasku-pieni.webp', 'themes/tahtitaivas-pieni.webp',
   'themes/vuoret-pieni.webp', 'themes/revontulet-pieni.webp', 'themes/meri-pieni.webp',
   'themes/talvi-pieni.webp', 'themes/kukkaniitty-pieni.webp',
+  'themes/jarvi-pieni.webp', 'themes/sumu-pieni.webp', 'themes/sade-pieni.webp',
+  'themes/syksy-pieni.webp', 'themes/nummi-pieni.webp', 'themes/majakka-pieni.webp',
+  'themes/kirsikka-pieni.webp', 'themes/lintu-pieni.webp', 'themes/kissa-pieni.webp',
+  'themes/meduusat-pieni.webp', 'themes/kaupunki-pieni.webp', 'themes/avaruus-pieni.webp',
 ];
 const OCR_FILES = [
   'ocr/tesseract.min.js', 'ocr/worker.min.js',
@@ -18,6 +22,9 @@ const OCR_FILES = [
 const THEME_FILES = [
   'themes/metsa.webp', 'themes/auringonlasku.webp', 'themes/tahtitaivas.webp', 'themes/vuoret.webp',
   'themes/revontulet.webp', 'themes/meri.webp', 'themes/talvi.webp', 'themes/kukkaniitty.webp',
+  'themes/jarvi.webp', 'themes/sumu.webp', 'themes/sade.webp', 'themes/syksy.webp',
+  'themes/nummi.webp', 'themes/majakka.webp', 'themes/kirsikka.webp', 'themes/lintu.webp',
+  'themes/kissa.webp', 'themes/meduusat.webp', 'themes/kaupunki.webp', 'themes/avaruus.webp',
 ];
 
 async function addMissing(name, files) {
