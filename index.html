@@ -87,11 +87,16 @@ try { const bg = localStorage.getItem('bg'); if (bg) document.documentElement.da
 <dialog id="settings" aria-label="Asetukset">
   <div class="bar"><h2>Asetukset</h2><button class="plain strong" id="closeSettings">Valmis</button></div>
   <div class="scroll">
-    <h3>Teemataustat</h3>
+    <h3>Tausta</h3>
+    <details class="fold">
+    <summary>Teemakuvat<span id="themeNow"></span></summary>
     <div id="themeList" role="group" aria-label="Teemataustat"></div>
-    <p id="credits">Kuvat: Gregor, Nattu Adnan, Uday Nakade, Shady S, Štefan Štefančík, Pushkar Deshpande, Sarah Muenz, Γιώργος Αργυρόπουλος, Angela Henderson, Tiziano Consonni, Gabriele Diwald, pattersa, Andrew Ridley, Dominik Czernetzky, elenastravoravdi, Sudhir Reddy, Anna Ceccarelli, RaDu GaLaN, Giacomo Ferroni ja NASA. Kuvia on rajattu ja pienennetty, ja revontulet on lisätty kuvaan jälkikäteen. <a href="https://github.com/jamikoski1-beep/Kuitti-sovellus/blob/claude/fervent-goldberg-um4hxb/themes/LICENSE.md" target="_blank" rel="noopener">Lisenssit</a></p>
-    <h3>Taustaväri</h3>
+    <p id="credits">Kuvat: Gregor, Nattu Adnan, Uday Nakade, Shady S, Štefan Štefančík, Pushkar Deshpande, Sarah Muenz, Γιώργος Αργυρόπουλος, Angela Henderson, Tiziano Consonni, Gabriele Diwald, pattersa, Andrew Ridley, Dominik Czernetzky, elenastravoravdi, Sudhir Reddy, Anna Ceccarelli, RaDu GaLaN, Giacomo Ferroni, NASA, William Beckwith, Roy Tanck, Ryan Stone, Denis Dugushkin, Kurt Zitzelman, TJ, Eiti Kimura, Sebastian Muller, Gurjus Bhasin, Leonardo Cardozo Ferreira, kcpru, sigisagi, Dagat ja Nesimi Acarca. Kuvia on rajattu ja pienennetty, ja revontulet on lisätty kuvaan jälkikäteen. <a href="https://github.com/jamikoski1-beep/Kuitti-sovellus/blob/claude/fervent-goldberg-um4hxb/themes/LICENSE.md" target="_blank" rel="noopener">Lisenssit</a></p>
+    </details>
+    <details class="fold">
+    <summary>Värit<span id="colorNow"></span></summary>
     <div id="bgList" role="group" aria-label="Taustaväri"></div>
+    </details>
     <h3>Ryhmät</h3>
     <ul id="groupList"></ul>
     <button class="btn small" id="addGroup">Lisää ryhmä</button>

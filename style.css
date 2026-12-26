@@ -50,7 +50,7 @@
 [data-bg=metsa] { --bg: #0d3a24; }
 [data-bg=viini] { --bg: #4a0f22; }
 /* Nämä ovat aina tummia puhelimen tilasta riippumatta. */
-:root:is([data-bg=teema-sade], [data-bg=teema-syksy], [data-bg=teema-nummi], [data-bg=teema-majakka], [data-bg=teema-kirsikka], [data-bg=teema-lintu], [data-bg=teema-meduusat], [data-bg=teema-kaupunki], [data-bg=teema-avaruus], [data-bg=musta], [data-bg=yonsininen], [data-bg=metsa], [data-bg=viini], [data-bg=teema-metsa], [data-bg=teema-auringonlasku], [data-bg=teema-tahtitaivas], [data-bg=teema-vuoret], [data-bg=teema-revontulet]) {
+:root:is([data-bg=teema-silta], [data-bg=teema-lumpeet], [data-bg=teema-sienet], [data-bg=teema-iltarusko], [data-bg=teema-pisarat], [data-bg=teema-valopallot], [data-bg=teema-rantakivet], [data-bg=teema-pitkospuut], [data-bg=teema-kahvi], [data-bg=teema-sade], [data-bg=teema-syksy], [data-bg=teema-nummi], [data-bg=teema-majakka], [data-bg=teema-kirsikka], [data-bg=teema-lintu], [data-bg=teema-meduusat], [data-bg=teema-kaupunki], [data-bg=teema-avaruus], [data-bg=musta], [data-bg=yonsininen], [data-bg=metsa], [data-bg=viini], [data-bg=teema-metsa], [data-bg=teema-auringonlasku], [data-bg=teema-tahtitaivas], [data-bg=teema-vuoret], [data-bg=teema-revontulet]) {
   color-scheme: dark;
   --card: color-mix(in srgb, var(--bg), #fff 11%); --ink: #e9edf1; --muted: #b3bec9;
   --accent: #93bdff; --on-accent: #0c1a30; --danger: #ffa3a3;
@@ -76,7 +76,23 @@
 [data-bg=teema-jarvi] { --bg: #f0dbe3; --img: url("themes/jarvi.webp"); --thumb: url("themes/jarvi-pieni.webp"); --pos: 34%; }
 [data-bg=teema-sumu] { --bg: #dde3ea; --img: url("themes/sumu.webp"); --thumb: url("themes/sumu-pieni.webp"); --pos: 80%; }
 [data-bg=teema-kissa] { --bg: #eee3da; --img: url("themes/kissa.webp"); --thumb: url("themes/kissa-pieni.webp"); --pos: 36%; }
-:root:is([data-bg=teema-jarvi], [data-bg=teema-sumu], [data-bg=teema-kissa], [data-bg=teema-meri], [data-bg=teema-talvi], [data-bg=teema-kukkaniitty]) {
+[data-bg=teema-alppijarvi] { --bg: #dbe7f0; --img: url("themes/alppijarvi.webp"); --thumb: url("themes/alppijarvi-pieni.webp"); --pos: 47%; }
+[data-bg=teema-vene] { --bg: #f0dfd0; --img: url("themes/vene.webp"); --thumb: url("themes/vene-pieni.webp"); --pos: 73%; }
+[data-bg=teema-leppakerttu] { --bg: #e0ead0; --img: url("themes/leppakerttu.webp"); --thumb: url("themes/leppakerttu-pieni.webp"); --pos: 67%; }
+[data-bg=teema-kevat] { --bg: #ece8c8; --img: url("themes/kevat.webp"); --thumb: url("themes/kevat-pieni.webp"); --pos: 78%; }
+[data-bg=teema-silta] { --bg: #26282a; --img: url("themes/silta.webp"); --thumb: url("themes/silta-pieni.webp"); --pos: 53%; }
+[data-bg=teema-lumpeet] { --bg: #1f2140; --img: url("themes/lumpeet.webp"); --thumb: url("themes/lumpeet-pieni.webp"); --pos: 50%; }
+[data-bg=teema-sienet] { --bg: #24210f; --img: url("themes/sienet.webp"); --thumb: url("themes/sienet-pieni.webp"); --pos: 81%; }
+[data-bg=teema-iltarusko] { --bg: #33123b; --img: url("themes/iltarusko.webp"); --thumb: url("themes/iltarusko-pieni.webp"); --pos: 81%; }
+[data-bg=teema-pisarat] { --bg: #1b2a17; --img: url("themes/pisarat.webp"); --thumb: url("themes/pisarat-pieni.webp"); --pos: 43%; }
+[data-bg=teema-valopallot] { --bg: #2b2347; --img: url("themes/valopallot.webp"); --thumb: url("themes/valopallot-pieni.webp"); --pos: 50%; }
+[data-bg=teema-rantakivet] { --bg: #1c2733; --img: url("themes/rantakivet.webp"); --thumb: url("themes/rantakivet-pieni.webp"); --pos: 50%; }
+[data-bg=teema-junarata] { --bg: #dde5e8; --img: url("themes/junarata.webp"); --thumb: url("themes/junarata-pieni.webp"); --pos: 36%; }
+[data-bg=teema-pitkospuut] { --bg: #33261c; --img: url("themes/pitkospuut.webp"); --thumb: url("themes/pitkospuut-pieni.webp"); --pos: 88%; }
+[data-bg=teema-kahvi] { --bg: #2d1d17; --img: url("themes/kahvi.webp"); --thumb: url("themes/kahvi-pieni.webp"); --pos: 43%; }
+[data-bg=teema-rannikko] { --bg: #d8e8ee; --img: url("themes/rannikko.webp"); --thumb: url("themes/rannikko-pieni.webp"); --pos: 35%; }
+[data-bg=teema-viljapelto] { --bg: #e2ebd6; --img: url("themes/viljapelto.webp"); --thumb: url("themes/viljapelto-pieni.webp"); --pos: 50%; }
+:root:is([data-bg=teema-alppijarvi], [data-bg=teema-vene], [data-bg=teema-leppakerttu], [data-bg=teema-kevat], [data-bg=teema-junarata], [data-bg=teema-rannikko], [data-bg=teema-viljapelto], [data-bg=teema-jarvi], [data-bg=teema-sumu], [data-bg=teema-kissa], [data-bg=teema-meri], [data-bg=teema-talvi], [data-bg=teema-kukkaniitty]) {
   color-scheme: light;
   --card: #fff; --ink: #17202a; --muted: #4a5663;
   --accent: #174d9e; --on-accent: #fff; --danger: #96191f;
@@ -211,6 +227,20 @@ dialog > .bar { flex: none; padding: env(safe-area-inset-top) 16px 0; }
 }
 :is(#bgList, #themeList) button[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); font-weight: 600; }
 .swatch { width: 100%; height: 32px; border-radius: 8px; background: var(--bg) var(--thumb) center / cover; border: 1px solid var(--line); }
+.fold { margin-bottom: 10px; }
+.fold > summary {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  font-weight: 600; list-style: none; cursor: pointer;
+}
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary span { margin-left: auto; color: var(--muted); font-weight: 400; }
+.fold > summary::after {
+  content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 0;
+  border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.fold[open] > summary::after { transform: rotate(225deg); margin-top: 4px; }
+.fold[open] > summary { margin-bottom: 10px; }
 #themeList .swatch { height: 96px; }
 #credits { font-size: 13px; margin-top: 10px; }
 #credits a { color: var(--accent); }

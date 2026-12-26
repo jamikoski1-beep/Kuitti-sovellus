@@ -1,8 +1,8 @@
 // Kasvata SHELL-versiota aina, kun sovelluksen tiedostoja muutetaan:
 // muuten puhelimet jäävät käyttämään vanhaa versiota.
-const SHELL = 'kuitit-v9';
+const SHELL = 'kuitit-v10';
 const OCR = 'kuitit-ocr-v1'; // iso (~8 Mt), oma versionsa ettei sitä ladata turhaan
-const THEMES = 'kuitit-teemat-v1'; // isot taustakuvat (~3 Mt)
+const THEMES = 'kuitit-teemat-v1'; // isot taustakuvat, haetaan vasta kun teema valitaan
 
 const SHELL_FILES = [
   './', 'index.html', 'style.css', 'app.js', 'db.js', 'ocr.js', 'parse.js',
@@ -14,17 +14,16 @@ const SHELL_FILES = [
   'themes/syksy-pieni.webp', 'themes/nummi-pieni.webp', 'themes/majakka-pieni.webp',
   'themes/kirsikka-pieni.webp', 'themes/lintu-pieni.webp', 'themes/kissa-pieni.webp',
   'themes/meduusat-pieni.webp', 'themes/kaupunki-pieni.webp', 'themes/avaruus-pieni.webp',
+  'themes/alppijarvi-pieni.webp', 'themes/vene-pieni.webp', 'themes/leppakerttu-pieni.webp',
+  'themes/kevat-pieni.webp', 'themes/silta-pieni.webp', 'themes/lumpeet-pieni.webp',
+  'themes/sienet-pieni.webp', 'themes/iltarusko-pieni.webp', 'themes/pisarat-pieni.webp',
+  'themes/valopallot-pieni.webp', 'themes/rantakivet-pieni.webp', 'themes/junarata-pieni.webp',
+  'themes/pitkospuut-pieni.webp', 'themes/kahvi-pieni.webp', 'themes/rannikko-pieni.webp',
+  'themes/viljapelto-pieni.webp',
 ];
 const OCR_FILES = [
   'ocr/tesseract.min.js', 'ocr/worker.min.js',
   'ocr/tesseract-core-simd-lstm.wasm.js', 'ocr/fin.traineddata.gz',
-];
-const THEME_FILES = [
-  'themes/metsa.webp', 'themes/auringonlasku.webp', 'themes/tahtitaivas.webp', 'themes/vuoret.webp',
-  'themes/revontulet.webp', 'themes/meri.webp', 'themes/talvi.webp', 'themes/kukkaniitty.webp',
-  'themes/jarvi.webp', 'themes/sumu.webp', 'themes/sade.webp', 'themes/syksy.webp',
-  'themes/nummi.webp', 'themes/majakka.webp', 'themes/kirsikka.webp', 'themes/lintu.webp',
-  'themes/kissa.webp', 'themes/meduusat.webp', 'themes/kaupunki.webp', 'themes/avaruus.webp',
 ];
 
 async function addMissing(name, files) {
@@ -43,7 +42,6 @@ self.addEventListener('install', (e) => {
     }
     // Tekstintunnistuksen puuttuminen ei saa estää asennusta; se haetaan tarvittaessa.
     await addMissing(OCR, OCR_FILES).catch(() => {});
-    await addMissing(THEMES, THEME_FILES).catch(() => {});
     await self.skipWaiting();
   })());
 });

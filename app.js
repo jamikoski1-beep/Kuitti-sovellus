@@ -513,6 +513,12 @@ const THEMES = [
   ['teema-syksy', 'Syksy'], ['teema-nummi', 'Vihreät vuoret'], ['teema-majakka', 'Majakka'],
   ['teema-kirsikka', 'Kirsikankukka'], ['teema-lintu', 'Lintu'], ['teema-kissa', 'Kissa'],
   ['teema-meduusat', 'Meduusat'], ['teema-kaupunki', 'Kaupunki'], ['teema-avaruus', 'Avaruus'],
+  ['teema-alppijarvi', 'Alppijärvi'], ['teema-vene', 'Vene'], ['teema-leppakerttu', 'Leppäkerttu'],
+  ['teema-kevat', 'Kevät'], ['teema-silta', 'Silta'], ['teema-lumpeet', 'Lumpeet'],
+  ['teema-sienet', 'Sienet'], ['teema-iltarusko', 'Iltarusko'], ['teema-pisarat', 'Pisarat'],
+  ['teema-valopallot', 'Valopallot'], ['teema-rantakivet', 'Rantakivet'], ['teema-junarata', 'Junarata'],
+  ['teema-pitkospuut', 'Pitkospuut'], ['teema-kahvi', 'Kahvi'], ['teema-rannikko', 'Rannikko'],
+  ['teema-viljapelto', 'Viljapelto'],
 ];
 const root = document.documentElement;
 
@@ -545,6 +551,9 @@ function renderBackgrounds() {
   };
   $('themeList').replaceChildren(...THEMES.map(option));
   $('bgList').replaceChildren(...BACKGROUNDS.map(option));
+  const nameIn = (list) => list.find(([id]) => id === current)?.[1] ?? '';
+  $('themeNow').textContent = nameIn(THEMES);
+  $('colorNow').textContent = nameIn(BACKGROUNDS);
   syncStatusBar();
 }
 renderBackgrounds();
