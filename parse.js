@@ -22,6 +22,11 @@ const STORES = [
   [/\bvr\b|vr-yhtym/i, 'VR', 'liikenne'],
   [/\bhsl\b/i, 'HSL', 'liikenne'],
   [/\bmotonet\b/i, 'Motonet', 'liikenne'],
+  [/\bmekonomen\b/i, 'Mekonomen', 'liikenne'],
+  [/\bautodoc\b/i, 'AUTODOC', 'liikenne'],
+  [/\beuromaster\b/i, 'Euromaster', 'liikenne'],
+  [/\bvianor\b/i, 'Vianor', 'liikenne'],
+  [/\bmusti ja mirri\b/i, 'Musti ja Mirri', 'muut'],
   [/k-?\s?rauta/i, 'K-Rauta', 'koti'],
   [/k-?\s?city\s?market/i, 'K-Citymarket', 'ruoka'],
   [/k-?\s?super\s?market/i, 'K-Supermarket', 'ruoka'],
@@ -62,7 +67,9 @@ const STORES = [
 
 const KEYWORDS = [
   ['terveys', /apteekki|hammasl|lääkär|resepti\b/i],
-  ['liikenne', /bensiini|diesel|\b9[58]\s?e(5|10)\b|pysäköi|parking|\btaksi\b|\btaxi\b|katsastus|autopesu/i],
+  ['liikenne', /bensiini|diesel|\b9[58]\s?e(5|10)\b|pysäköi|parking|\btaksi\b|\btaxi\b|katsastus|autopesu|varaosa|autotarvik|\bauton?osa|rengas|renkaat|jarrupala|moottoriöljy|\bautohuolto/i],
+  ['elektroniikka', /\bpuhelin\b|\bkannettava\b|\btabletti\b|kuulokkeet|\bhdmi\b|\busb\b/i],
+  ['vaatteet', /\bt-paita\b|\bfarkut\b|\bkengät\b|\bhousut\b|\btakki\b/i],
   ['ravintola', /ravintola|pizzeria|kahvila|\bcaf[eé]\b|\bgrilli\b|lounas|\bbaari\b/i],
   ['ruoka', /\bmaito\b|\bleipä\b|\bbanaani|\bjuusto\b|elintarvik/i],
 ];
@@ -106,7 +113,8 @@ export function findTotal(lines) {
   return rest.length ? Math.max(...rest) : null;
 }
 
-export function findDate(text, today = new Date()) {
+// future: hyväksytään myös tulevat päivät (takuun päättyminen)
+export function findDate(text, today = new Date(), future = false) {
   const found = [
     ...[...text.matchAll(DATE_ISO)].map((m) => [m.index, m[1], m[2], m[3]]),
     ...[...text.matchAll(DATE_FI)].map((m) => [m.index, m[3], m[2], m[1]]),
@@ -118,8 +126,37 @@ export function findDate(text, today = new Date()) {
     const d = Number(ds);
     const date = new Date(y, m - 1, d);
     const real = date.getMonth() === m - 1 && date.getDate() === d;
-    if (real && y >= 2000 && date <= limit) {
+    if (real && y >= 2000 && (future || date <= limit)) {
       return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+  }
+  return null;
+}
+
+export function addMonths(iso, months) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const last = new Date(y, m - 1 + months + 1, 0); // kohdekuun viimeinen päivä
+  const day = Math.min(d, last.getDate());
+  return `${last.getFullYear()}-${String(last.getMonth() + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+// Takuun päättymispäivä kuitin tekstistä: "Takuu 24 kk", "2 vuoden takuu",
+// "Takuu voimassa 1.2.2028 asti". Kesto lasketaan ostopäivästä.
+const WARRANTY = /takuu|warranty/i;
+const DURATION = /(?<![\d.,])(\d{1,3})\s?-?\s?(kk|kuukau\p{L}*|months?|v|vuo\p{L}*|years?)(?!\p{L})/iu;
+
+export function findWarranty(text, bought) {
+  const lines = text.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    if (!WARRANTY.test(lines[i]) || /ei\s+(ole\s+)?takuuta/i.test(lines[i])) continue;
+    // Kesto on joskus otsikon alla omalla rivillään.
+    for (const line of [lines[i], lines[i + 1] ?? '']) {
+      const end = findDate(line, undefined, true);
+      if (end && (!bought || end > bought)) return end;
+      const m = DURATION.exec(line);
+      if (!m || !bought) continue;
+      const months = Number(m[1]) * (/^[vy]/i.test(m[2]) ? 12 : 1);
+      if (months > 0 && months <= 360) return addMonths(bought, months);
     }
   }
   return null;
@@ -137,11 +174,13 @@ export function parseReceipt(text, today) {
     ?? KEYWORDS.find(([, re]) => re.test(head))?.[0]
     ?? KEYWORDS.find(([, re]) => re.test(text))?.[0]
     ?? 'muut';
+  const date = findDate(text, today);
   return {
     store: known?.[1] ?? firstName ?? '',
-    date: findDate(text, today),
+    date,
     total: findTotal(lines),
     group,
+    warranty: findWarranty(text, date),
   };
 }
 

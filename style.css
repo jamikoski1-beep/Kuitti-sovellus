@@ -140,6 +140,9 @@ main { padding: 4px 16px; max-width: 720px; margin: 0 auto; }
 .line span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .line span:last-child { flex: none; font-variant-numeric: tabular-nums; }
 .date { color: var(--muted); font-size: 14px; }
+.warranty { font-size: 14px; color: var(--muted); }
+.warranty.soon { color: var(--danger); font-weight: 600; }
+.plain:disabled { opacity: .5; }
 .snippet:empty { display: none !important; }
 .snippet {
   font: 12px/1.35 var(--mono); color: var(--muted); margin-top: 4px;

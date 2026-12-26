@@ -42,6 +42,7 @@ try { const bg = localStorage.getItem('bg'); if (bg) document.documentElement.da
 <dialog id="detail" aria-label="Kuitti">
   <div class="bar">
     <button class="plain" id="deleteBtn">Poista</button>
+    <button class="plain" id="shareBtn" disabled>Jaa kuitti</button>
     <button class="plain strong" id="closeDetail">Valmis</button>
   </div>
   <div class="scroll">
@@ -63,6 +64,15 @@ try { const bg = localStorage.getItem('bg'); if (bg) document.documentElement.da
       <label>Summa (€)<input id="fTotal" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>
       <label>Päivä<input id="fDate" type="date"></label>
       <label>Ryhmä<select id="fGroup"></select></label>
+      <div>
+        <label>Takuu päättyy<input id="fWarranty" type="date"></label>
+        <div class="row" id="warrantyQuick" role="group" aria-label="Takuun pituus ostopäivästä">
+          <button class="btn small" data-months="12">1 v</button>
+          <button class="btn small" data-months="24">2 v</button>
+          <button class="btn small" data-months="36">3 v</button>
+          <button class="btn small" data-months="0">Ei takuuta</button>
+        </div>
+      </div>
       <label>Muistiinpano<input id="fNote" autocomplete="off"></label>
     </div>
   </div>

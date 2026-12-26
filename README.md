@@ -5,6 +5,9 @@ päivän ja summan sekä ehdottaa ryhmää.
 
 - Kuitit ryhmittäin, myös omat ryhmät
 - Tekstin esikatselu listassa, koko teksti kuitin Teksti-välilehdellä
+- Takuun päättymispäivä (luetaan kuitista, jos se on mainittu) ja pian päättyvät takuut
+- Kuitin kuvan jakaminen
+- Ryhmän valinta oppii omista korjauksista
 - Valittavat taustavärit ja teemataustat
 - Haku kuittien tekstistä
 - Toimii ilman nettiä ensimmäisen latauksen jälkeen

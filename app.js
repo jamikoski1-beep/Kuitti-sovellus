@@ -1,5 +1,5 @@
 import * as db from './db.js';
-import { DEFAULT_GROUPS, parseAmount, parseReceipt } from './parse.js';
+import { addMonths, DEFAULT_GROUPS, findWarranty, parseAmount, parseReceipt } from './parse.js';
 import { readText, stopOcr } from './ocr.js';
 
 const $ = (id) => document.getElementById(id);
@@ -47,6 +47,21 @@ function forgetThumb(id) {
   thumbUrls.delete(id);
 }
 
+const WARRANTIES = '#takuut'; // suodatin, ei oikea ryhmä
+const SOON_DAYS = 60;
+const today = () => new Date().toLocaleDateString('sv-SE');
+// Kokonaisia päiviä takuun loppuun; negatiivinen, jos takuu on päättynyt.
+const daysLeft = (r) => Math.round((Date.parse(r.warranty) - Date.parse(today())) / 864e5);
+const endsSoon = (r) => Boolean(r.warranty) && daysLeft(r) >= 0 && daysLeft(r) <= SOON_DAYS;
+
+function warrantyText(r) {
+  const n = daysLeft(r);
+  const end = formatDate(r.warranty);
+  if (n < 0) return `Takuu päättyi ${end}`;
+  if (n > SOON_DAYS) return `Takuu ${end} asti`;
+  return `Takuu päättyy ${n === 0 ? 'tänään' : n === 1 ? 'huomenna' : `${n} päivän päästä`} (${end})`;
+}
+
 function snippet(r, query) {
   if (r.status === 'pending') return ['Luetaan tekstiä…'];
   const text = r.text.replace(/\s+/g, ' ');
@@ -69,6 +84,7 @@ function renderItem(r, query) {
         el('span', { textContent: r.store || 'Nimetön kuitti' }),
         el('span', { textContent: r.total == null ? '–' : euro.format(r.total) })),
       el('div', { className: 'date', textContent: formatDate(r.date) + (r.note ? ` · ${r.note}` : '') }),
+      ...(r.warranty ? [el('div', { className: `warranty${endsSoon(r) ? ' soon' : ''}`, textContent: warrantyText(r) })] : []),
       el('div', { className: 'snippet' }, ...snippet(r, query))));
 }
 
@@ -78,20 +94,21 @@ function render() {
     (b.date ?? '').localeCompare(a.date ?? '') || b.created - a.created);
 
   const used = groups.filter((g) => all.some((r) => groupOf(r) === g));
-  if (filter && !used.some((g) => g.id === filter)) filter = null;
+  const byEnd = (a, b) => a.warranty.localeCompare(b.warranty);
+  const guaranteed = all.filter((r) => r.warranty);
+  if (filter && !(filter === WARRANTIES ? guaranteed.length : used.some((g) => g.id === filter))) filter = null;
   const chip = (id, name) => {
     const b = el('button', { textContent: name, onclick: () => { filter = id; render(); } });
     b.setAttribute('aria-pressed', filter === id);
     return b;
   };
   const scroll = $('chips').scrollLeft;
-  $('chips').replaceChildren(...(used.length ? [chip(null, 'Kaikki'), ...used.map((g) => chip(g.id, g.name))] : []));
+  $('chips').replaceChildren(...(used.length ? [chip(null, 'Kaikki'), ...(guaranteed.length ? [chip(WARRANTIES, 'Takuut')] : []), ...used.map((g) => chip(g.id, g.name))] : []));
   $('chips').scrollLeft = scroll;
 
   const hits = all.filter((r) => !query
     || `${r.store} ${r.note} ${r.text}`.toLowerCase().replace(/\s+/g, ' ').includes(query));
-  const sections = used.filter((g) => !filter || g.id === filter).flatMap((g) => {
-    const mine = hits.filter((r) => groupOf(r) === g);
+  const section = (g, mine) => {
     if (!mine.length) return [];
     const dot = el('span', { className: 'dot' });
     dot.style.background = g.color;
@@ -102,7 +119,17 @@ function render() {
       el('span', { className: 'count', textContent: mine.length })),
       el('div', { className: 'rows' }, ...mine.map((r) => renderItem(r, query))));
     return [box];
-  });
+  };
+  const withEnd = hits.filter((r) => r.warranty).sort(byEnd);
+  const sections = filter === WARRANTIES
+    ? [
+      ...section({ id: '#voimassa', name: 'Takuu voimassa', color: '#2f9e5b' }, withEnd.filter((r) => daysLeft(r) >= 0)),
+      ...section({ id: '#paattyneet', name: 'Takuu päättynyt', color: '#6b7785' }, withEnd.filter((r) => daysLeft(r) < 0)),
+    ]
+    : [
+      ...(filter || query ? [] : section({ id: '#pian', name: 'Takuu päättyy pian', color: '#d1434b' }, withEnd.filter(endsSoon))),
+      ...used.filter((g) => !filter || g.id === filter).flatMap((g) => section(g, hits.filter((r) => groupOf(r) === g))),
+    ];
 
   if (!sections.length) {
     sections.push(all.length
@@ -146,7 +173,7 @@ async function addFiles(files) {
       await img.decode();
       const r = {
         id: crypto.randomUUID(), created: Date.now(), status: 'pending',
-        store: '', date: null, total: null, group: FALLBACK, note: '', text: '',
+        store: '', date: null, total: null, group: FALLBACK, warranty: null, note: '', text: '',
         touched: {}, thumb: await scaled(img, 320, 0.7),
       };
       await db.addReceipt(r, await scaled(img, 2200, 0.82));
@@ -233,6 +260,15 @@ async function runQueue() {
   if ([...receipts.values()].some((x) => x.status === 'pending')) runQueue();
 }
 
+// Jos käyttäjä on itse valinnut saman kaupan kuitille ryhmän, käytetään viimeisintä valintaa.
+function learnedGroup(r) {
+  const store = r.store.trim().toLowerCase();
+  if (!store) return undefined;
+  return [...receipts.values()]
+    .filter((x) => x !== r && x.touched.group && x.store.trim().toLowerCase() === store)
+    .sort((a, b) => b.created - a.created)[0]?.group;
+}
+
 async function readOne(r) {
   progress = 0;
   showStatus();
@@ -244,9 +280,11 @@ async function readOne(r) {
     const found = parseReceipt(text);
     // Käyttäjän itse muuttamiin kenttiin ei kosketa.
     if (!r.touched.text) r.text = text;
-    for (const key of ['store', 'date', 'total', 'group']) {
+    for (const key of ['store', 'date', 'total']) {
       if (!r.touched[key]) r[key] = found[key];
     }
+    if (!r.touched.group) r.group = learnedGroup(r) ?? found.group;
+    if (!r.touched.warranty) r.warranty = findWarranty(r.text, r.date);
     if (!groups.some((g) => g.id === r.group)) r.group = FALLBACK;
     r.status = 'done';
   } catch (e) {
@@ -262,6 +300,7 @@ async function readOne(r) {
 /* ---------- Yksittäinen kuitti ---------- */
 
 let photoUrl;
+let photoBlob;
 function showTab(text) {
   $('tabText').setAttribute('aria-pressed', text);
   $('tabImage').setAttribute('aria-pressed', !text);
@@ -285,6 +324,7 @@ function fillDetail() {
   set('fStore', r.store);
   set('fTotal', r.total == null ? '' : r.total.toFixed(2).replace('.', ','));
   set('fDate', r.date ?? '');
+  set('fWarranty', r.warranty ?? '');
   set('fNote', r.note);
   set('fText', r.text);
   $('fGroup').replaceChildren(...groups.map((g) => el('option', { value: g.id, textContent: g.name })));
@@ -304,13 +344,16 @@ async function openDetail(id) {
   if (openId !== id || !image) return;
   photoUrl = URL.createObjectURL(image);
   $('photo').src = photoUrl;
+  photoBlob = image;
+  $('shareBtn').disabled = false;
 }
 
 $('detail').addEventListener('close', () => {
   openId = null;
   $('photo').removeAttribute('src');
   if (photoUrl) URL.revokeObjectURL(photoUrl);
-  photoUrl = undefined;
+  photoUrl = photoBlob = undefined;
+  $('shareBtn').disabled = true;
   render();
 });
 
@@ -326,6 +369,28 @@ function bind(id, key, read = (v) => v) {
 bind('fStore', 'store');
 bind('fTotal', 'total', parseAmount);
 bind('fDate', 'date', (v) => v || null);
+bind('fWarranty', 'warranty', (v) => v || null);
+// Tekstistä luettu takuuaika lasketaan ostopäivästä, joten se seuraa päivän korjausta.
+$('fDate').addEventListener('input', () => {
+  const r = receipts.get(openId);
+  if (!r || r.touched.warranty) return;
+  r.warranty = findWarranty(r.text, r.date);
+  $('fWarranty').value = r.warranty ?? '';
+  save(r);
+});
+$('warrantyQuick').addEventListener('click', (e) => {
+  const months = e.target.dataset?.months;
+  const r = receipts.get(openId);
+  if (!r || months === undefined) return;
+  if (months !== '0' && !r.date) {
+    toast('Täytä ensin kuitin päivä.');
+    return;
+  }
+  r.warranty = months === '0' ? null : addMonths(r.date, Number(months));
+  r.touched.warranty = true;
+  $('fWarranty').value = r.warranty ?? '';
+  save(r);
+});
 bind('fGroup', 'group');
 bind('fNote', 'note');
 bind('fText', 'text');
@@ -360,6 +425,11 @@ $('reread').onclick = () => {
   save(r);
   showStatus();
   runQueue();
+};
+$('shareBtn').onclick = () => {
+  const r = receipts.get(openId);
+  const name = [r.store || 'Kuitti', r.date].filter(Boolean).join(' ').replace(/[\\/:*?"<>|]/g, '-');
+  shareFile(new File([photoBlob], `${name}.jpg`, { type: 'image/jpeg' }));
 };
 $('deleteBtn').onclick = async () => {
   const id = openId;
@@ -517,19 +587,21 @@ $('makeBackup').onclick = async () => {
 };
 
 // Oma painallus, koska iOS sallii jakovalikon vain heti napautuksen jälkeen.
-$('saveBackup').onclick = async () => {
-  if (navigator.canShare?.({ files: [backupFile] })) {
+$('saveBackup').onclick = () => shareFile(backupFile);
+
+async function shareFile(file) {
+  if (navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [backupFile] });
+      await navigator.share({ files: [file] });
       return;
     } catch (e) {
       if (e.name === 'AbortError') return;
     }
   }
-  const url = URL.createObjectURL(backupFile);
-  el('a', { href: url, download: backupFile.name }).click();
+  const url = URL.createObjectURL(file);
+  el('a', { href: url, download: file.name }).click();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
-};
+}
 
 $('restore').onchange = async (e) => {
   const file = e.target.files[0];
@@ -609,7 +681,11 @@ globalThis.caches?.keys().then((keys) => {
 
 try {
   groups = (await db.getMeta('groups')) ?? structuredClone(DEFAULT_GROUPS);
-  for (const r of await db.allReceipts()) receipts.set(r.id, r);
+  for (const r of await db.allReceipts()) {
+    // Ennen takuita tallennetut kuitit
+    if (r.warranty === undefined) r.warranty = findWarranty(r.text, r.date);
+    receipts.set(r.id, r);
+  }
   render();
   runQueue(); // jatkaa lukua, jos sovellus suljettiin kesken
 } catch (e) {
