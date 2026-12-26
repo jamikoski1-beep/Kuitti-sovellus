@@ -5,7 +5,7 @@ päivän ja summan sekä ehdottaa ryhmää.
 
 - Kuitit ryhmittäin, myös omat ryhmät
 - Tekstin esikatselu listassa, koko teksti kuitin Teksti-välilehdellä
-- Valittava taustaväri
+- Valittavat taustavärit ja teemataustat
 - Haku kuittien tekstistä
 - Toimii ilman nettiä ensimmäisen latauksen jälkeen
 - Varmuuskopio tiedostoon ja palautus

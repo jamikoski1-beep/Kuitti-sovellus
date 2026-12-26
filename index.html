@@ -77,6 +77,8 @@ try { const bg = localStorage.getItem('bg'); if (bg) document.documentElement.da
 <dialog id="settings" aria-label="Asetukset">
   <div class="bar"><h2>Asetukset</h2><button class="plain strong" id="closeSettings">Valmis</button></div>
   <div class="scroll">
+    <h3>Teemataustat</h3>
+    <div id="themeList" role="group" aria-label="Teemataustat"></div>
     <h3>Taustaväri</h3>
     <div id="bgList" role="group" aria-label="Taustaväri"></div>
     <h3>Ryhmät</h3>

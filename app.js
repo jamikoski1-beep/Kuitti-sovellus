@@ -435,6 +435,11 @@ const BACKGROUNDS = [
   ['punainen', 'Punainen'], ['violetti', 'Violetti'], ['beige', 'Beige'],
   ['musta', 'Musta'], ['yonsininen', 'Yönsininen'], ['metsa', 'Tummanvihreä'], ['viini', 'Viininpuna'],
 ];
+const THEMES = [
+  ['teema-metsa', 'Metsä'], ['teema-meri', 'Meri'], ['teema-auringonlasku', 'Auringonlasku'],
+  ['teema-tahtitaivas', 'Tähtitaivas'], ['teema-revontulet', 'Revontulet'], ['teema-vuoret', 'Vuoret'],
+  ['teema-talvi', 'Talvi'], ['teema-kukkaniitty', 'Kukkaniitty'],
+];
 const root = document.documentElement;
 
 function setBackground(id) {
@@ -446,24 +451,26 @@ function setBackground(id) {
 
 // Puhelimen tilapalkki samanväriseksi kuin tausta.
 function syncStatusBar() {
-  const color = getComputedStyle(document.body).backgroundColor;
+  const color = getComputedStyle(root).backgroundColor;
   document.querySelectorAll('meta[name=theme-color]').forEach((m) => { m.content = color; });
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncStatusBar);
 
 function renderBackgrounds() {
   const current = root.dataset.bg ?? '';
-  $('bgList').replaceChildren(...BACKGROUNDS.map(([id, name]) => {
+  const option = ([id, name]) => {
     const swatch = el('span', { className: 'swatch' });
     // Oletusväri ei peri valittua väriä, joten sille on oma tunnus.
     swatch.dataset.bg = id || 'harmaa';
     const b = el('button', { onclick: () => {
       setBackground(id);
-      $('bgList').querySelector('[aria-pressed=true]').focus();
+      $('settings').querySelector('[aria-pressed=true]').focus();
     } }, swatch, name);
     b.setAttribute('aria-pressed', id === current);
     return b;
-  }));
+  };
+  $('themeList').replaceChildren(...THEMES.map(option));
+  $('bgList').replaceChildren(...BACKGROUNDS.map(option));
   syncStatusBar();
 }
 renderBackgrounds();
