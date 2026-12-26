@@ -41,3 +41,9 @@ npm test
 Kun muutat tiedostoja, kasvata `SHELL`-versiota tiedostossa `sw.js`, jotta puhelimet saavat päivityksen.
 
 `ocr/` sisältää valmiina tesseract.js 7.0.0:n, sen ytimen ja suomen kielimallin (Apache 2.0).
+
+Ennen julkaisua: varmista, että tallennetut kuitit säilyvät päivityksessä.
+
+```bash
+npm run test:paivitys
+```
