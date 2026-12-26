@@ -1,4 +1,6 @@
 // Tekstintunnistus puhelimessa (Tesseract, suomi). Kuvaa ei lähetetä minnekään.
+import { cleanText } from './parse.js';
+
 const base = new URL('ocr/', import.meta.url).href;
 let workerPromise;
 let onProgress = () => {};
@@ -38,10 +40,9 @@ export async function readText(blob, progress = () => {}) {
   workerPromise ??= createWorker().catch((e) => { workerPromise = undefined; throw e; });
   const worker = await workerPromise;
   onProgress = progress;
-  const { data } = await worker.recognize(blob, { rotateAuto: true }); // suoristaa vinon kuvan
-  return data.text
-    .split('\n').map((l) => l.trimEnd()).join('\n')
-    .replace(/\n{3,}/g, '\n\n').trim();
+  // rotateAuto suoristaa vinon kuvan; blocks antaa rivien varmuudet.
+  const { data } = await worker.recognize(blob, { rotateAuto: true }, { text: false, blocks: true });
+  return cleanText((data.blocks ?? []).flatMap((b) => b.paragraphs).flatMap((p) => p.lines));
 }
 
 // Vapauttaa muistin, kun jono on tyhjä.

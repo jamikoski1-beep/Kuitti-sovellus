@@ -82,6 +82,15 @@ const amounts = (line) => [...line.replace(DATE_ISO, ' ').replace(DATE_FI, ' ')
   .replace(/\bklo\s*\d{1,2}[.:]\d{2}/gi, ' ').matchAll(AMOUNT)]
   .map((m) => Number(`${m[1].replace(/[ .]/g, '')}.${m[2]}`));
 
+// Jättää pois rivit, jotka tunnistus on arvannut kuvan taustasta. Epävarma rivi
+// säilyy, jos siinä on päivä tai hinta. Yksittäinen rivi ei ole kuitti.
+export function cleanText(lines) {
+  const kept = lines
+    .map((l) => ({ text: l.text.trimEnd(), confidence: l.confidence }))
+    .filter((l) => l.text.trim() && (l.confidence >= 60 || findDate(l.text) || amounts(l.text).length));
+  return kept.length < 2 ? '' : kept.map((l) => l.text).join('\n');
+}
+
 export function findTotal(lines) {
   for (const re of TOTAL_LINES) {
     for (let i = 0; i < lines.length; i++) {

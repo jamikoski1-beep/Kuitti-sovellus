@@ -3,7 +3,7 @@
 Kuittisovellus iPhonelle. Kuvaa kuitti, niin sovellus lukee tekstin, täyttää kaupan,
 päivän ja summan sekä ehdottaa ryhmää.
 
-- Kuitit ryhmittäin, ryhmien summat ja omat ryhmät
+- Kuitit ryhmittäin, myös omat ryhmät
 - Tekstin esikatselu listassa, koko teksti kuitin Teksti-välilehdellä
 - Haku kuittien tekstistä
 - Toimii ilman nettiä ensimmäisen latauksen jälkeen

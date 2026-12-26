@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findDate, findTotal, parseAmount, parseReceipt } from '../parse.js';
+import { cleanText, findDate, findTotal, parseAmount, parseReceipt } from '../parse.js';
 
 const today = new Date(2026, 11, 26);
 
@@ -46,4 +46,14 @@ test('käyttäjän summa', () => {
   assert.equal(parseAmount('12'), 12);
   assert.equal(parseAmount('abc'), null);
   assert.equal(parseAmount(''), null);
+});
+
+test('taustasta arvattu teksti jätetään pois', () => {
+  assert.equal(cleanText([{ text: 'n N A Why2 i\n', confidence: 17 }]), '');
+  assert.equal(cleanText([
+    { text: 'NNN\n', confidence: 46 },
+    { text: 'NESTE OULU\n\n', confidence: 96 },
+    { text: '03.11.2026 9812\n', confidence: 0 },
+    { text: 'YHTEENSÄ  58,74\n', confidence: 96 },
+  ]), 'NESTE OULU\n03.11.2026 9812\nYHTEENSÄ  58,74');
 });

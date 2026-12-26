@@ -34,7 +34,6 @@ function toast(msg) {
 const save = (r) => db.putReceipt(r).catch(() => toast('Tallennus epäonnistui. Onko puhelimen muisti täynnä?'));
 const groupOf = (r) => groups.find((g) => g.id === r.group) ?? groups.find((g) => g.id === FALLBACK);
 const formatDate = (iso) => iso ? iso.split('-').reverse().map(Number).join('.') : 'Ei päivää';
-const sum = (list) => euro.format(list.reduce((a, r) => a + (r.total ?? 0), 0));
 
 /* ---------- Lista ---------- */
 
@@ -51,7 +50,7 @@ function forgetThumb(id) {
 function snippet(r, query) {
   if (r.status === 'pending') return ['Luetaan tekstiä…'];
   const text = r.text.replace(/\s+/g, ' ');
-  if (!text) return [r.status === 'error' ? 'Tekstin luku ei onnistunut' : 'Ei tekstiä'];
+  if (!text) return r.status === 'error' ? ['Tekstin luku ei onnistunut'] : [];
   const at = query ? text.toLowerCase().indexOf(query) : -1;
   if (at < 0) return [text.slice(0, 160)];
   const start = Math.max(0, at - 24);
@@ -100,8 +99,7 @@ function render() {
       el('summary', {
         onclick: () => { if (!query) closedGroups[box.open ? 'add' : 'delete'](g.id); },
       }, dot, el('span', { textContent: g.name }),
-      el('span', { className: 'count', textContent: mine.length }),
-      el('span', { className: 'sum', textContent: sum(mine) })),
+      el('span', { className: 'count', textContent: mine.length })),
       el('div', { className: 'rows' }, ...mine.map((r) => renderItem(r, query))));
     return [box];
   });
