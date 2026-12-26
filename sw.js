@@ -1,6 +1,6 @@
 // Kasvata SHELL-versiota aina, kun sovelluksen tiedostoja muutetaan:
 // muuten puhelimet jäävät käyttämään vanhaa versiota.
-const SHELL = 'kuitit-v3';
+const SHELL = 'kuitit-v4';
 const OCR = 'kuitit-ocr-v1'; // iso (~8 Mt), oma versionsa ettei sitä ladata turhaan
 
 const SHELL_FILES = [

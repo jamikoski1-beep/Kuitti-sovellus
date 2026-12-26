@@ -128,9 +128,13 @@ async function scaled(img, max, quality) {
   return blob;
 }
 
-async function addFiles(input) {
+function takeFiles(input) {
   const files = [...input.files];
   input.value = '';
+  return addFiles(files);
+}
+
+async function addFiles(files) {
   let last;
   for (const file of files) {
     const url = URL.createObjectURL(file);
@@ -159,6 +163,55 @@ async function addFiles(input) {
     runQueue();
   }
 }
+
+/* ---------- Kamera tietokoneella ---------- */
+
+// Puhelimessa ja tabletissa painike avaa laitteen oman kameran, joka tarkentaa
+// paremmin. Tietokoneella se avaisi vain tiedostovalinnan, joten siellä käytetään tätä.
+$('camera').addEventListener('click', (e) => {
+  if (matchMedia('(pointer: coarse)').matches || !navigator.mediaDevices?.getUserMedia) return;
+  e.preventDefault();
+  openCamera();
+});
+
+async function openCamera() {
+  const view = $('cameraView');
+  $('shoot').disabled = true;
+  view.showModal();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'environment', width: { ideal: 2560 }, height: { ideal: 1440 } },
+    });
+    if (!view.open || $('video').srcObject) { // peruttiin lupakyselyn aikana
+      stream.getTracks().forEach((t) => t.stop());
+      return;
+    }
+    $('video').srcObject = stream;
+  } catch (e) {
+    console.error(e);
+    if (!view.open) return;
+    view.close();
+    toast(e.name === 'NotAllowedError' ? 'Kameran käyttö on estetty. Salli se selaimen asetuksista tai valitse kuva tiedostoista.'
+      : e.name === 'NotFoundError' ? 'Laitteesta ei löytynyt kameraa. Valitse kuva tiedostoista.'
+        : 'Kamera ei avautunut. Onko se käytössä toisessa ohjelmassa?');
+  }
+}
+$('video').addEventListener('loadeddata', () => { $('shoot').disabled = false; });
+$('closeCamera').onclick = () => $('cameraView').close();
+$('cameraView').addEventListener('close', () => {
+  $('video').srcObject?.getTracks().forEach((t) => t.stop());
+  $('video').srcObject = null;
+});
+$('shoot').onclick = async () => {
+  $('shoot').disabled = true; // ei kahta kuvaa tuplapainalluksesta
+  const v = $('video');
+  const c = el('canvas', { width: v.videoWidth, height: v.videoHeight });
+  c.getContext('2d').drawImage(v, 0, 0);
+  const blob = await new Promise((res) => c.toBlob(res, 'image/jpeg', 0.92));
+  $('cameraView').close();
+  if (blob) addFiles([blob]);
+  else toast('Kuvan otto ei onnistunut.');
+};
 
 /* ---------- Tekstin luku ---------- */
 
@@ -498,8 +551,8 @@ $('restore').onchange = async (e) => {
 /* ---------- Käynnistys ---------- */
 
 $('search').addEventListener('input', render);
-$('camera').onchange = (e) => addFiles(e.target);
-$('library').onchange = (e) => addFiles(e.target);
+$('camera').onchange = (e) => takeFiles(e.target);
+$('library').onchange = (e) => takeFiles(e.target);
 $('installHint').hidden = !/iPhone|iPad/.test(navigator.userAgent) || navigator.standalone === true;
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(console.error);

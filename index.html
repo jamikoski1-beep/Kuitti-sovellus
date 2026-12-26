@@ -35,7 +35,7 @@ try { const bg = localStorage.getItem('bg'); if (bg) document.documentElement.da
 </main>
 
 <div class="actions">
-  <label class="btn primary" id="cameraBtn">Kuvaa kuitti<input id="camera" type="file" accept="image/*" capture="environment"></label>
+  <label class="btn primary" id="cameraBtn">Ota kuva<input id="camera" type="file" accept="image/*" capture="environment"></label>
   <label class="btn">Valitse kuvista<input id="library" type="file" accept="image/*" multiple></label>
 </div>
 
@@ -66,6 +66,12 @@ try { const bg = localStorage.getItem('bg'); if (bg) document.documentElement.da
       <label>Muistiinpano<input id="fNote" autocomplete="off"></label>
     </div>
   </div>
+</dialog>
+
+<dialog id="cameraView" aria-label="Kamera">
+  <div class="bar"><button class="plain" id="closeCamera">Peruuta</button></div>
+  <video id="video" autoplay playsinline muted></video>
+  <div class="shoot"><button class="btn primary" id="shoot" disabled>Ota kuva</button></div>
 </dialog>
 
 <dialog id="settings" aria-label="Asetukset">
