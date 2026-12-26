@@ -111,6 +111,19 @@ try { const bg = localStorage.getItem('bg'); if (bg) document.documentElement.da
     <p id="version"></p>
   </div>
 </dialog>
+<dialog id="groupEdit" aria-label="Ryhmän muokkaus">
+  <div class="bar"><button class="plain" id="cancelGroup">Peruuta</button><button class="plain strong" id="saveGroup">Tallenna</button></div>
+  <div class="scroll">
+    <div class="preview"><span id="gBadge"></span><span id="gPreview"></span></div>
+    <div class="form"><label>Nimi<input id="gName" autocomplete="off" maxlength="40"></label></div>
+    <h3>Väri</h3>
+    <div id="gColors" class="picks" role="group" aria-label="Väri"></div>
+    <label class="custom">Oma väri<input id="gCustom" type="color"></label>
+    <h3>Ikoni</h3>
+    <div id="gIcons" class="picks" role="group" aria-label="Ikoni"></div>
+    <button class="btn small danger" id="deleteGroup">Poista ryhmä</button>
+  </div>
+</dialog>
 <div id="toast" role="alert" popover="manual"></div>
 </body>
 </html>

@@ -4,7 +4,16 @@ import { readText, stopOcr } from './ocr.js';
 
 const $ = (id) => document.getElementById(id);
 const euro = new Intl.NumberFormat('fi-FI', { style: 'currency', currency: 'EUR' });
-const COLORS = ['#2f74d0', '#2f9e5b', '#e0702b', '#c2478f', '#6b5bd2', '#a8782a', '#148a93', '#d1434b'];
+const COLORS = [
+  '#d1434b', '#e0702b', '#e0a800', '#7fa62a', '#2f9e5b', '#148a93', '#2f9fd8', '#2f74d0',
+  '#3b4cc0', '#6b5bd2', '#9b4fc4', '#c2478f', '#f08fb0', '#a8782a', '#6b7785', '#2b3440',
+];
+const ICONS = [
+  '🛒', '🍎', '🍽️', '🍕', '☕', '🍺', '🚗', '🔧', '⛽', '🅿️', '🚌', '✈️',
+  '🏠', '🔨', '🛋️', '🌱', '🏡', '👕', '👟', '💇', '💻', '📱', '🎧', '🎮',
+  '💊', '🏥', '🦷', '🏋️', '⚽', '🎣', '🚲', '🎬', '📚', '🎓', '👶', '🧸',
+  '🐶', '🐱', '🎁', '🎉', '💼', '🏢', '💡', '🔥', '📦', '💳', '💰', '🧾', '📄', '⭐', '❤️',
+];
 const FALLBACK = 'muut'; // tätä ryhmää ei voi poistaa
 
 const receipts = new Map();
@@ -33,6 +42,7 @@ function toast(msg) {
 
 const save = (r) => db.putReceipt(r).catch(() => toast('Tallennus epäonnistui. Onko puhelimen muisti täynnä?'));
 const groupOf = (r) => groups.find((g) => g.id === r.group) ?? groups.find((g) => g.id === FALLBACK);
+const label = (g) => g.icon ? `${g.icon} ${g.name}` : g.name;
 const formatDate = (iso) => iso ? iso.split('-').reverse().map(Number).join('.') : 'Ei päivää';
 
 /* ---------- Lista ---------- */
@@ -103,19 +113,17 @@ function render() {
     return b;
   };
   const scroll = $('chips').scrollLeft;
-  $('chips').replaceChildren(...(used.length ? [chip(null, 'Kaikki'), ...(guaranteed.length ? [chip(WARRANTIES, 'Takuut')] : []), ...used.map((g) => chip(g.id, g.name))] : []));
+  $('chips').replaceChildren(...(used.length ? [chip(null, 'Kaikki'), ...(guaranteed.length ? [chip(WARRANTIES, '🛡️ Takuut')] : []), ...used.map((g) => chip(g.id, label(g)))] : []));
   $('chips').scrollLeft = scroll;
 
   const hits = all.filter((r) => !query
     || `${r.store} ${r.note} ${r.text}`.toLowerCase().replace(/\s+/g, ' ').includes(query));
   const section = (g, mine) => {
     if (!mine.length) return [];
-    const dot = el('span', { className: 'dot' });
-    dot.style.background = g.color;
     const box = el('details', { className: 'group', open: Boolean(query) || !closedGroups.has(g.id) },
       el('summary', {
         onclick: () => { if (!query) closedGroups[box.open ? 'add' : 'delete'](g.id); },
-      }, dot, el('span', { textContent: g.name }),
+      }, badge(g), el('span', { textContent: g.name }),
       el('span', { className: 'count', textContent: mine.length })),
       el('div', { className: 'rows' }, ...mine.map((r) => renderItem(r, query))));
     return [box];
@@ -123,11 +131,11 @@ function render() {
   const withEnd = hits.filter((r) => r.warranty).sort(byEnd);
   const sections = filter === WARRANTIES
     ? [
-      ...section({ id: '#voimassa', name: 'Takuu voimassa', color: '#2f9e5b' }, withEnd.filter((r) => daysLeft(r) >= 0)),
-      ...section({ id: '#paattyneet', name: 'Takuu päättynyt', color: '#6b7785' }, withEnd.filter((r) => daysLeft(r) < 0)),
+      ...section({ id: '#voimassa', name: 'Takuu voimassa', icon: '✅', color: '#2f9e5b' }, withEnd.filter((r) => daysLeft(r) >= 0)),
+      ...section({ id: '#paattyneet', name: 'Takuu päättynyt', icon: '⌛', color: '#6b7785' }, withEnd.filter((r) => daysLeft(r) < 0)),
     ]
     : [
-      ...(filter || query ? [] : section({ id: '#pian', name: 'Takuu päättyy pian', color: '#d1434b' }, withEnd.filter(endsSoon))),
+      ...(filter || query ? [] : section({ id: '#pian', name: 'Takuu päättyy pian', icon: '⏰', color: '#d1434b' }, withEnd.filter(endsSoon))),
       ...used.filter((g) => !filter || g.id === filter).flatMap((g) => section(g, hits.filter((r) => groupOf(r) === g))),
     ];
 
@@ -327,7 +335,7 @@ function fillDetail() {
   set('fWarranty', r.warranty ?? '');
   set('fNote', r.note);
   set('fText', r.text);
-  $('fGroup').replaceChildren(...groups.map((g) => el('option', { value: g.id, textContent: g.name })));
+  $('fGroup').replaceChildren(...groups.map((g) => el('option', { value: g.id, textContent: label(g) })));
   $('fGroup').value = groupOf(r).id;
   showStatus();
 }
@@ -446,6 +454,8 @@ $('deleteBtn').onclick = async () => {
 
 /* ---------- Ryhmät ---------- */
 
+// Ennen ikoneita tallennetut ryhmät
+const withIcon = (g) => ({ ...g, icon: g.icon ?? DEFAULT_GROUPS.find((x) => x.id === g.id)?.icon ?? '' });
 const saveGroups = () => db.setMeta('groups', groups).catch(() => toast('Tallennus epäonnistui.'));
 function groupsChanged() {
   saveGroups();
@@ -453,46 +463,88 @@ function groupsChanged() {
   render();
 }
 
-function askName(initial = '') {
-  const name = prompt('Ryhmän nimi', initial)?.trim();
-  if (!name || name === initial) return null;
-  if (groups.some((g) => g.name.toLowerCase() === name.toLowerCase() && g.name !== initial)) {
-    toast('Samanniminen ryhmä on jo olemassa.');
-    return null;
-  }
-  return name;
+function badge(g) {
+  const b = el('span', { className: g.icon ? 'badge' : 'badge plainColor', textContent: g.icon ?? '' });
+  b.setAttribute('aria-hidden', 'true');
+  b.style.setProperty('--c', g.color);
+  return b;
 }
 
 function renderGroups() {
-  $('groupList').replaceChildren(...groups.map((g) => {
-    const dot = el('span', { className: 'dot' });
-    dot.style.background = g.color;
-    const li = el('li', {}, dot, el('span', { textContent: g.name }),
-      el('button', { className: 'plain', textContent: 'Nimeä', onclick: () => {
-        const name = askName(g.name);
-        if (name) { g.name = name; groupsChanged(); }
-      } }));
-    if (g.id !== FALLBACK) {
-      li.append(el('button', { className: 'plain', textContent: 'Poista', onclick: async () => {
-        const mine = [...receipts.values()].filter((r) => r.group === g.id);
-        const target = groups.find((x) => x.id === FALLBACK).name;
-        const info = mine.length ? ` Sen kuitit (${mine.length}) siirtyvät ryhmään ${target}.` : '';
-        if (!confirm(`Poistetaanko ryhmä ${g.name}?${info}`)) return;
-        for (const r of mine) { r.group = FALLBACK; await save(r); }
-        groups = groups.filter((x) => x !== g);
-        groupsChanged();
-      } }));
-    }
-    return li;
-  }));
+  $('groupList').replaceChildren(...groups.map((g) => el('li', {},
+    el('button', { className: 'groupRow', onclick: () => editGroup(g) },
+      badge(g), el('span', { textContent: g.name }), el('span', { textContent: 'Muokkaa' })))));
 }
 
-$('addGroup').onclick = () => {
-  const name = askName();
-  if (!name) return;
-  groups.splice(-1, 0, { id: crypto.randomUUID(), name, color: COLORS[groups.length % COLORS.length] });
+let editing; // muokattava ryhmä, uudella ryhmällä null
+let draft;
+function editGroup(g) {
+  editing = g;
+  draft = g ? { ...g } : { id: crypto.randomUUID(), name: '', color: COLORS[groups.length % COLORS.length], icon: '' };
+  $('gName').value = draft.name;
+  $('deleteGroup').hidden = !g || g.id === FALLBACK;
+  renderDraft();
+  $('groupEdit').showModal();
+  if (g) document.activeElement?.blur(); // ei nosteta näppäimistöä, kun vaihdetaan vain väriä
+  else $('gName').focus();
+}
+
+function renderDraft() {
+  const pick = (value, key, props) => {
+    const b = el('button', { ...props, onclick: () => {
+      draft[key] = value;
+      renderDraft();
+      (key === 'icon' ? $('gIcons') : $('gColors')).querySelector('[aria-pressed=true]')?.focus({ preventScroll: true });
+    } });
+    b.setAttribute('aria-pressed', draft[key] === value);
+    return b;
+  };
+  $('gBadge').replaceChildren(badge(draft));
+  $('gPreview').textContent = draft.name || 'Uusi ryhmä';
+  $('gColors').replaceChildren(...COLORS.map((c, i) => {
+    const b = pick(c, 'color', { ariaLabel: `Väri ${i + 1}` });
+    b.style.setProperty('--c', c);
+    return b;
+  }));
+  $('gCustom').value = draft.color;
+  $('gIcons').replaceChildren(pick('', 'icon', { className: 'none', textContent: 'Ei' }),
+    ...ICONS.map((i) => pick(i, 'icon', { textContent: i })));
+}
+
+$('gName').addEventListener('input', () => {
+  draft.name = $('gName').value.trim();
+  $('gPreview').textContent = draft.name || 'Uusi ryhmä';
+});
+$('gName').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('saveGroup').click(); });
+$('gCustom').addEventListener('input', () => { draft.color = $('gCustom').value; renderDraft(); });
+$('cancelGroup').onclick = () => $('groupEdit').close();
+$('saveGroup').onclick = () => {
+  if (!draft.name) {
+    toast('Kirjoita ryhmälle nimi.');
+    $('gName').focus();
+    return;
+  }
+  if (groups.some((g) => g !== editing && g.name.toLowerCase() === draft.name.toLowerCase())) {
+    toast('Samanniminen ryhmä on jo olemassa.');
+    return;
+  }
+  if (editing) Object.assign(editing, draft);
+  else groups.splice(-1, 0, draft);
   groupsChanged();
+  $('groupEdit').close();
 };
+$('deleteGroup').onclick = async () => {
+  const g = editing;
+  const mine = [...receipts.values()].filter((r) => r.group === g.id);
+  const target = groups.find((x) => x.id === FALLBACK).name;
+  const info = mine.length ? ` Sen kuitit (${mine.length}) siirtyvät ryhmään ${target}.` : '';
+  if (!confirm(`Poistetaanko ryhmä ${g.name}?${info}`)) return;
+  for (const r of mine) { r.group = FALLBACK; await save(r); }
+  groups = groups.filter((x) => x !== g);
+  groupsChanged();
+  $('groupEdit').close();
+};
+$('addGroup').onclick = () => editGroup(null);
 $('openSettings').onclick = () => { renderGroups(); $('settings').showModal(); };
 $('closeSettings').onclick = () => $('settings').close();
 
@@ -626,9 +678,16 @@ $('restore').onchange = async (e) => {
     const data = JSON.parse(await file.text());
     if (data.app !== 'kuitit' || data.version !== 1) throw new Error('Väärä tiedosto');
     for (const g of data.groups) {
-      if (!groups.some((x) => x.id === g.id)) {
-        groups.splice(-1, 0, { id: String(g.id), name: String(g.name), color: String(g.color) });
-      }
+      const clean = withIcon({
+        id: String(g.id), name: String(g.name),
+        color: /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : COLORS[0],
+        ...(g.icon === undefined ? {} : { icon: String(g.icon) }),
+      });
+      const mine = groups.find((x) => x.id === clean.id);
+      const original = DEFAULT_GROUPS.find((x) => x.id === clean.id);
+      if (!mine) groups.splice(-1, 0, clean);
+      // Oma muokkaus palautetaan, jos ryhmään ei ole koskettu tässä laitteessa.
+      else if (original && ['name', 'color', 'icon'].every((k) => mine[k] === original[k])) Object.assign(mine, clean);
     }
     await saveGroups();
     for (const { image, thumb, ...r } of data.receipts) {
@@ -693,7 +752,7 @@ globalThis.caches?.keys().then((keys) => {
 }).catch(() => {});
 
 try {
-  groups = (await db.getMeta('groups')) ?? structuredClone(DEFAULT_GROUPS);
+  groups = ((await db.getMeta('groups')) ?? DEFAULT_GROUPS).map(withIcon);
   for (const r of await db.allReceipts()) {
     // Ennen takuita tallennetut kuitit
     if (r.warranty === undefined) r.warranty = findWarranty(r.text, r.date);

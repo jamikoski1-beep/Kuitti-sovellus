@@ -1,14 +1,14 @@
 // Poimii kuitin tekstistä kaupan, päivän, summan ja ehdottaa ryhmää.
 
 export const DEFAULT_GROUPS = [
-  { id: 'ruoka', name: 'Ruokakauppa', color: '#2f9e5b' },
-  { id: 'ravintola', name: 'Ravintolat', color: '#e0702b' },
-  { id: 'liikenne', name: 'Auto ja liikenne', color: '#2f74d0' },
-  { id: 'koti', name: 'Koti ja remontti', color: '#a8782a' },
-  { id: 'vaatteet', name: 'Vaatteet', color: '#c2478f' },
-  { id: 'elektroniikka', name: 'Elektroniikka', color: '#6b5bd2' },
-  { id: 'terveys', name: 'Terveys', color: '#d1434b' },
-  { id: 'muut', name: 'Muut', color: '#6b7785' },
+  { id: 'ruoka', name: 'Ruokakauppa', color: '#2f9e5b', icon: '🛒' },
+  { id: 'ravintola', name: 'Ravintolat', color: '#e0702b', icon: '🍽️' },
+  { id: 'liikenne', name: 'Auto ja liikenne', color: '#2f74d0', icon: '🚗' },
+  { id: 'koti', name: 'Koti ja remontti', color: '#a8782a', icon: '🔨' },
+  { id: 'vaatteet', name: 'Vaatteet', color: '#c2478f', icon: '👕' },
+  { id: 'elektroniikka', name: 'Elektroniikka', color: '#6b5bd2', icon: '💻' },
+  { id: 'terveys', name: 'Terveys', color: '#d1434b', icon: '💊' },
+  { id: 'muut', name: 'Muut', color: '#6b7785', icon: '📄' },
 ];
 
 // [tunniste, siisti nimi, ryhmä]. Järjestys ratkaisee: ABC ennen S-ryhmää jne.
