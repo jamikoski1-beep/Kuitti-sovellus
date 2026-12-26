@@ -1,6 +1,6 @@
 // Kasvata SHELL-versiota aina, kun sovelluksen tiedostoja muutetaan:
 // muuten puhelimet jäävät käyttämään vanhaa versiota.
-const SHELL = 'kuitit-v11';
+const SHELL = 'kuitit-v12';
 const OCR = 'kuitit-ocr-v1'; // iso (~8 Mt), oma versionsa ettei sitä ladata turhaan
 const THEMES = 'kuitit-teemat-v1'; // isot taustakuvat, haetaan vasta kun teema valitaan
 

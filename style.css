@@ -97,17 +97,97 @@
   --card: #fff; --ink: #17202a; --muted: #4a5663;
   --accent: #174d9e; --on-accent: #fff; --danger: #96191f;
 }
+/* Painikkeiden ja korostusten väri taustan mukaan. Kontrasti taustaan ja korttiin on vähintään 4,5. */
+[data-bg=sininen]:root { --accent: #195cb2; --on-accent: #ffffff; }
+[data-bg=vihrea]:root { --accent: #1c6e37; --on-accent: #ffffff; }
+[data-bg=roosa]:root { --accent: #b21f55; --on-accent: #ffffff; }
+[data-bg=keltainen]:root { --accent: #835e07; --on-accent: #ffffff; }
+[data-bg=laventeli]:root { --accent: #632fbc; --on-accent: #ffffff; }
+[data-bg=valkoinen]:root { --accent: #646f87; --on-accent: #ffffff; }
+[data-bg=turkoosi]:root { --accent: #0c6a66; --on-accent: #ffffff; }
+[data-bg=minttu]:root { --accent: #10704c; --on-accent: #ffffff; }
+[data-bg=oranssi]:root { --accent: #973f0c; --on-accent: #ffffff; }
+[data-bg=punainen]:root { --accent: #a0211c; --on-accent: #ffffff; }
+[data-bg=violetti]:root { --accent: #8e2697; --on-accent: #ffffff; }
+[data-bg=beige]:root { --accent: #7a572e; --on-accent: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  [data-bg=sininen]:root { --accent: #82b0ed; --on-accent: #081321; }
+  [data-bg=vihrea]:root { --accent: #5cd685; --on-accent: #082110; }
+  [data-bg=roosa]:root { --accent: #eb8eb0; --on-accent: #210811; }
+  [data-bg=keltainen]:root { --accent: #f5be3d; --on-accent: #211908; }
+  [data-bg=laventeli]:root { --accent: #b89de7; --on-accent: #110821; }
+  [data-bg=valkoinen]:root { --accent: #9ba4b5; --on-accent: #111317; }
+  [data-bg=turkoosi]:root { --accent: #47ebe5; --on-accent: #082120; }
+  [data-bg=minttu]:root { --accent: #4ce6ad; --on-accent: #082118; }
+  [data-bg=oranssi]:root { --accent: #f39b68; --on-accent: #211108; }
+  [data-bg=punainen]:root { --accent: #eb918e; --on-accent: #210908; }
+  [data-bg=violetti]:root { --accent: #db8de2; --on-accent: #1f0821; }
+  [data-bg=beige]:root { --accent: #cea87e; --on-accent: #1e150b; }
+}
+[data-bg=musta]:root { --accent: #999999; --on-accent: #141414; }
+[data-bg=yonsininen]:root { --accent: #77adf8; --on-accent: #081221; }
+[data-bg=metsa]:root { --accent: #69d395; --on-accent: #092013; }
+[data-bg=viini]:root { --accent: #f094ab; --on-accent: #21080e; }
+/* --glass ja --veil: pienin peittävyys, jolla teksti erottuu kuvan joka kohdasta. */
+[data-bg=teema-metsa]:root { --accent: #f3bf8d; --on-accent: #211408; --glass: 70%; --veil: 48%; }
+[data-bg=teema-auringonlasku]:root { --accent: #fbc8bc; --on-accent: #210d08; --glass: 66%; --veil: 40%; }
+[data-bg=teema-tahtitaivas]:root { --accent: #68d0e4; --on-accent: #081d21; --glass: 44%; --veil: 40%; }
+[data-bg=teema-vuoret]:root { --accent: #9cccf7; --on-accent: #081521; --glass: 66%; --veil: 46%; }
+[data-bg=teema-revontulet]:root { --accent: #52e0a5; --on-accent: #082116; --glass: 44%; --veil: 40%; }
+[data-bg=teema-meri]:root { --accent: #065570; --on-accent: #ffffff; --glass: 68%; --veil: 78%; }
+[data-bg=teema-talvi]:root { --accent: #385175; --on-accent: #ffffff; --glass: 68%; --veil: 80%; }
+[data-bg=teema-kukkaniitty]:root { --accent: #9c1616; --on-accent: #ffffff; --glass: 74%; --veil: 84%; }
+[data-bg=teema-sade]:root { --accent: #a3e0dc; --on-accent: #0a1f1d; --glass: 82%; --veil: 46%; }
+[data-bg=teema-syksy]:root { --accent: #f4bd96; --on-accent: #211208; --glass: 76%; --veil: 58%; }
+[data-bg=teema-nummi]:root { --accent: #acd98c; --on-accent: #131f0a; --glass: 78%; --veil: 56%; }
+[data-bg=teema-majakka]:root { --accent: #f3c26d; --on-accent: #211808; --glass: 68%; --veil: 46%; }
+[data-bg=teema-kirsikka]:root { --accent: #f3becb; --on-accent: #21080e; --glass: 78%; --veil: 58%; }
+[data-bg=teema-lintu]:root { --accent: #f9b78b; --on-accent: #211208; --glass: 60%; --veil: 40%; }
+[data-bg=teema-meduusat]:root { --accent: #8acbf9; --on-accent: #081621; --glass: 58%; --veil: 40%; }
+[data-bg=teema-kaupunki]:root { --accent: #f6c84c; --on-accent: #211a08; --glass: 78%; --veil: 52%; }
+[data-bg=teema-avaruus]:root { --accent: #f5b83d; --on-accent: #211908; --glass: 48%; --veil: 40%; }
+[data-bg=teema-jarvi]:root { --accent: #86275f; --on-accent: #ffffff; --glass: 70%; --veil: 82%; }
+[data-bg=teema-sumu]:root { --accent: #334f75; --on-accent: #ffffff; --glass: 76%; --veil: 84%; }
+[data-bg=teema-kissa]:root { --accent: #863613; --on-accent: #ffffff; --glass: 76%; --veil: 84%; }
+[data-bg=teema-alppijarvi]:root { --accent: #125381; --on-accent: #ffffff; --glass: 78%; --veil: 86%; }
+[data-bg=teema-vene]:root { --accent: #813b12; --on-accent: #ffffff; --glass: 74%; --veil: 86%; }
+[data-bg=teema-leppakerttu]:root { --accent: #9c2411; --on-accent: #ffffff; --glass: 68%; --veil: 78%; }
+[data-bg=teema-kevat]:root { --accent: #812a92; --on-accent: #ffffff; --glass: 72%; --veil: 82%; }
+[data-bg=teema-silta]:root { --accent: #bdd4a6; --on-accent: #151b0d; --glass: 80%; --veil: 56%; }
+[data-bg=teema-lumpeet]:root { --accent: #c1db57; --on-accent: #1c2108; --glass: 70%; --veil: 44%; }
+[data-bg=teema-sienet]:root { --accent: #f0c442; --on-accent: #211a08; --glass: 76%; --veil: 58%; }
+[data-bg=teema-iltarusko]:root { --accent: #f3abdd; --on-accent: #210819; --glass: 68%; --veil: 48%; }
+[data-bg=teema-pisarat]:root { --accent: #97dc74; --on-accent: #102108; --glass: 80%; --veil: 60%; }
+[data-bg=teema-valopallot]:root { --accent: #f8bfd2; --on-accent: #210810; --glass: 76%; --veil: 50%; }
+[data-bg=teema-rantakivet]:root { --accent: #aecee4; --on-accent: #0a161f; --glass: 78%; --veil: 58%; }
+[data-bg=teema-junarata]:root { --accent: #823821; --on-accent: #ffffff; --glass: 76%; --veil: 86%; }
+[data-bg=teema-pitkospuut]:root { --accent: #f6c492; --on-accent: #211408; --glass: 82%; --veil: 60%; }
+[data-bg=teema-kahvi]:root { --accent: #e9ba96; --on-accent: #211308; --glass: 78%; --veil: 62%; }
+[data-bg=teema-rannikko]:root { --accent: #085867; --on-accent: #ffffff; --glass: 72%; --veil: 82%; }
+[data-bg=teema-viljapelto]:root { --accent: #3b5a17; --on-accent: #ffffff; --glass: 74%; --veil: 82%; }
+:root:is([data-bg=teema-alppijarvi], [data-bg=teema-vene], [data-bg=teema-leppakerttu], [data-bg=teema-kevat], [data-bg=teema-junarata], [data-bg=teema-rannikko], [data-bg=teema-viljapelto], [data-bg=teema-jarvi], [data-bg=teema-sumu], [data-bg=teema-kissa], [data-bg=teema-meri], [data-bg=teema-talvi], [data-bg=teema-kukkaniitty]) { --muted: #38434f; --light: 1.2; }
+[data-bg^=teema-]:root:not([data-bg=teema-alppijarvi], [data-bg=teema-vene], [data-bg=teema-leppakerttu], [data-bg=teema-kevat], [data-bg=teema-junarata], [data-bg=teema-rannikko], [data-bg=teema-viljapelto], [data-bg=teema-jarvi], [data-bg=teema-sumu], [data-bg=teema-kissa], [data-bg=teema-meri], [data-bg=teema-talvi], [data-bg=teema-kukkaniitty]) { --ink: #f0f3f6; --muted: #c9d2db; }
+[data-bg^=teema-]:root { --shade: color-mix(in srgb, var(--card) var(--glass), transparent); }
 [data-bg^=teema-] body::before {
   content: ""; position: fixed; inset: 0; z-index: -1;
   background: var(--img) var(--pos) 65% / cover no-repeat;
 }
-/* Kuvan päällä oleva teksti saa oman pohjan, jotta se erottuu. */
+/* Läpikuultavat pinnat: kuva näkyy pehmennettynä kuittien ja painikkeiden takaa. */
 [data-bg^=teema-] :is(header, .actions) {
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) var(--veil), transparent);
+  -webkit-backdrop-filter: blur(16px) brightness(var(--light, .6)); backdrop-filter: blur(16px) brightness(var(--light, .6));
 }
-[data-bg^=teema-] .group > summary { background: var(--card); border-radius: 12px; padding: 0 12px; margin-bottom: 8px; }
-[data-bg^=teema-] .empty { background: var(--card); border-radius: 14px; padding: 40px 24px; margin-top: 24px; }
+[data-bg^=teema-] main :is(.rows, .notice, .empty, .group > summary) {
+  background: var(--shade);
+  -webkit-backdrop-filter: blur(16px) brightness(var(--light, .6)); backdrop-filter: blur(16px) brightness(var(--light, .6));
+}
+[data-bg^=teema-] :is(#search, #chips button[aria-pressed=false], .actions .btn:not(.primary)) { background: var(--shade); }
+[data-bg^=teema-] .item { border-color: color-mix(in srgb, var(--ink) 16%, transparent); }
+[data-bg^=teema-] .group > summary { border-radius: 12px; padding: 0 12px; margin-bottom: 8px; }
+[data-bg^=teema-] .empty { border-radius: 14px; padding: 40px 24px; margin-top: 24px; }
+@media (prefers-reduced-transparency: reduce) {
+  [data-bg^=teema-]:root { --glass: 100% !important; --veil: 100% !important; }
+}
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; background: var(--bg); }
@@ -143,7 +223,7 @@ input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
   flex: none; min-height: 40px; padding: 0 14px; border-radius: 20px;
   border: 1px solid var(--line); background: var(--card);
 }
-#chips button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+#chips button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
 main { padding: 4px 16px; max-width: 720px; margin: 0 auto; }
 .notice { background: var(--card); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; }
@@ -168,7 +248,7 @@ main { padding: 4px 16px; max-width: 720px; margin: 0 auto; }
 .picks button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 5px var(--accent); }
 .custom { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 4px 14px; min-height: 52px; background: var(--card); border-radius: 12px; }
 input#gCustom { width: 64px; min-height: 40px; height: 40px; padding: 4px; }
-.danger { color: var(--danger); margin-top: 28px; }
+.btn.danger { color: var(--danger); margin-top: 28px; }
 .count { color: var(--muted); font-weight: 400; }
 .rows { background: var(--card); border-radius: 14px; overflow: hidden; }
 .item {
@@ -201,7 +281,7 @@ mark { background: #ffe07a; color: #17202a; border-radius: 2px; }
 .btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
   min-height: 52px; padding: 0 20px; border-radius: 14px; border: 1px solid var(--line);
-  background: var(--card); font-weight: 600; cursor: pointer;
+  background: var(--card); color: var(--accent); font-weight: 600; cursor: pointer;
 }
 .btn:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
 .btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
