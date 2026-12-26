@@ -134,7 +134,10 @@ function takeFiles(input) {
   return addFiles(files);
 }
 
+let adding = false;
 async function addFiles(files) {
+  picking = false;
+  adding = true;
   let last;
   for (const file of files) {
     const url = URL.createObjectURL(file);
@@ -157,6 +160,7 @@ async function addFiles(files) {
       URL.revokeObjectURL(url);
     }
   }
+  adding = false;
   if (last && files.length === 1) openDetail(last.id);
   if (last) {
     navigator.storage?.persist?.().catch(() => {});
@@ -426,7 +430,10 @@ $('closeSettings').onclick = () => $('settings').close();
 
 const BACKGROUNDS = [
   ['', 'Harmaa'], ['sininen', 'Sininen'], ['vihrea', 'Vihreä'], ['roosa', 'Roosa'],
-  ['keltainen', 'Keltainen'], ['laventeli', 'Laventeli'], ['musta', 'Musta'],
+  ['keltainen', 'Keltainen'], ['laventeli', 'Laventeli'], ['valkoinen', 'Valkoinen'],
+  ['turkoosi', 'Turkoosi'], ['minttu', 'Minttu'], ['oranssi', 'Oranssi'],
+  ['punainen', 'Punainen'], ['violetti', 'Violetti'], ['beige', 'Beige'],
+  ['musta', 'Musta'], ['yonsininen', 'Yönsininen'], ['metsa', 'Tummanvihreä'], ['viini', 'Viininpuna'],
 ];
 const root = document.documentElement;
 
@@ -520,6 +527,7 @@ $('saveBackup').onclick = async () => {
 $('restore').onchange = async (e) => {
   const file = e.target.files[0];
   e.target.value = '';
+  picking = false;
   if (!file) return;
   let added = 0;
   try {
@@ -555,7 +563,42 @@ $('camera').onchange = (e) => takeFiles(e.target);
 $('library').onchange = (e) => takeFiles(e.target);
 $('installHint').hidden = !/iPhone|iPad/.test(navigator.userAgent) || navigator.standalone === true;
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(console.error);
+/* ---------- Päivitykset ---------- */
+
+// Uusi versio otetaan käyttöön heti, mutta ei kesken kuvauksen tai muokkauksen.
+let updateReady = false;
+let picking = false; // kamera tai kuvavalinta auki
+for (const id of ['camera', 'library', 'restore']) {
+  $(id).addEventListener('click', () => { picking = true; });
+  $(id).addEventListener('cancel', () => { picking = false; applyUpdate(); });
+}
+function applyUpdate() {
+  if (updateReady && !picking && !adding && !document.querySelector('dialog[open]')) location.reload();
+}
+document.querySelectorAll('dialog').forEach((d) => d.addEventListener('close', () => {
+  if (d.id === 'cameraView') picking = false;
+  setTimeout(applyUpdate, 500);
+}));
+
+if ('serviceWorker' in navigator) {
+  const sw = navigator.serviceWorker;
+  const hadVersion = Boolean(sw.controller);
+  sw.addEventListener('controllerchange', () => {
+    if (!hadVersion) return; // ensimmäinen asennus
+    updateReady = true;
+    applyUpdate();
+  });
+  sw.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+    // iOS jättää sovelluksen taustalle, joten päivitys tarkistetaan myös palatessa.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') reg.update().catch(() => {});
+    });
+  }).catch(console.error);
+}
+globalThis.caches?.keys().then((keys) => {
+  const n = keys.map((k) => /^kuitit-v(\d+)$/.exec(k)?.[1]).filter(Boolean).map(Number);
+  if (n.length) $('version').textContent = `Versio ${Math.max(...n)}`;
+}).catch(() => {});
 
 try {
   groups = (await db.getMeta('groups')) ?? structuredClone(DEFAULT_GROUPS);

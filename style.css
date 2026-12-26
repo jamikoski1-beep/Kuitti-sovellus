@@ -17,6 +17,15 @@
 [data-bg=roosa] { --bg: #f8d7e0; }
 [data-bg=keltainen] { --bg: #f8e9b4; }
 [data-bg=laventeli] { --bg: #e0d8f6; }
+[data-bg=valkoinen] { --bg: #ffffff; }
+[data-bg=turkoosi] { --bg: #bfe9e6; }
+[data-bg=minttu] { --bg: #c9f2dc; }
+[data-bg=oranssi] { --bg: #fbd3ae; }
+[data-bg=punainen] { --bg: #f7c4bf; }
+[data-bg=violetti] { --bg: #ecc9ef; }
+[data-bg=beige] { --bg: #e8dcc8; }
+[data-bg]:root { --muted: #4a5663; --accent: #174d9e; --danger: #96191f; }
+[data-bg=valkoinen]:root { --card: #f1f3f5; }
 @media (prefers-color-scheme: dark) {
   [data-bg=harmaa] { --bg: #12161b; }
   [data-bg=sininen] { --bg: #11243a; }
@@ -24,13 +33,26 @@
   [data-bg=roosa] { --bg: #331722; }
   [data-bg=keltainen] { --bg: #2e260c; }
   [data-bg=laventeli] { --bg: #221a3a; }
+  [data-bg=valkoinen] { --bg: #1a1a1c; }
+  [data-bg=turkoosi] { --bg: #0c2c2d; }
+  [data-bg=minttu] { --bg: #0f2e22; }
+  [data-bg=oranssi] { --bg: #37200d; }
+  [data-bg=punainen] { --bg: #3a1614; }
+  [data-bg=violetti] { --bg: #301535; }
+  [data-bg=beige] { --bg: #292219; }
+  [data-bg]:root { --muted: #a9b5c1; --accent: #7fb0ff; --danger: #ff8d8d; }
+  [data-bg=valkoinen]:root { --card: #2a2a2d; }
 }
 [data-bg]:root { --line: color-mix(in srgb, var(--bg), var(--ink) 14%); }
 [data-bg=musta] { --bg: #000; }
-[data-bg=musta]:root {
+[data-bg=yonsininen] { --bg: #0b1f4b; }
+[data-bg=metsa] { --bg: #0d3a24; }
+[data-bg=viini] { --bg: #4a0f22; }
+/* Nämä ovat aina tummia puhelimen tilasta riippumatta. */
+:root:is([data-bg=musta], [data-bg=yonsininen], [data-bg=metsa], [data-bg=viini]) {
   color-scheme: dark;
-  --card: #1c1f24; --ink: #e9edf1; --muted: #9ba8b5;
-  --accent: #7fb0ff; --on-accent: #0c1a30; --danger: #ff8d8d;
+  --card: color-mix(in srgb, var(--bg), #fff 11%); --ink: #e9edf1; --muted: #b3bec9;
+  --accent: #93bdff; --on-accent: #0c1a30; --danger: #ffa3a3;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }

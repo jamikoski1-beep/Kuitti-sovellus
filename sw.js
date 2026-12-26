@@ -1,6 +1,6 @@
 // Kasvata SHELL-versiota aina, kun sovelluksen tiedostoja muutetaan:
 // muuten puhelimet jäävät käyttämään vanhaa versiota.
-const SHELL = 'kuitit-v4';
+const SHELL = 'kuitit-v5';
 const OCR = 'kuitit-ocr-v1'; // iso (~8 Mt), oma versionsa ettei sitä ladata turhaan
 
 const SHELL_FILES = [
@@ -29,10 +29,16 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) {
+    const keys = await caches.keys();
+    for (const k of keys) {
       if (k.startsWith('kuitit-') && k !== SHELL && k !== OCR) await caches.delete(k);
     }
     await self.clients.claim();
+    // Versiot 1–4 eivät osaa itse latautua uudelleen päivityksen jälkeen.
+    if (keys.some((k) => /^kuitit-v[1-4]$/.test(k))) {
+      // Ei odoteta: sivun lataus odottaisi vuorostaan tämän käsittelijän valmistumista.
+      for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate(c.url).catch(() => {});
+    }
   })());
 });
 
