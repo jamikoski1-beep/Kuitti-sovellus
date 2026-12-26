@@ -13,6 +13,10 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="style.css">
+<script>
+// Ennen sivun piirtämistä, ettei oletusväri välähdä.
+try { const bg = localStorage.getItem('bg'); if (bg) document.documentElement.dataset.bg = bg; } catch {}
+</script>
 <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -67,6 +71,8 @@
 <dialog id="settings" aria-label="Asetukset">
   <div class="bar"><h2>Asetukset</h2><button class="plain strong" id="closeSettings">Valmis</button></div>
   <div class="scroll">
+    <h3>Taustaväri</h3>
+    <div id="bgList" role="group" aria-label="Taustaväri"></div>
     <h3>Ryhmät</h3>
     <ul id="groupList"></ul>
     <button class="btn small" id="addGroup">Lisää ryhmä</button>
