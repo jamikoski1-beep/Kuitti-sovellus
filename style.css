@@ -11,7 +11,7 @@
   }
 }
 /* Asetuksista valittava taustaväri. Tummassa tilassa samasta väristä käytetään tummaa sävyä. */
-[data-bg] { --img: none; }
+[data-bg] { --thumb: none; }
 [data-bg=harmaa] { --bg: #eef1f4; }
 [data-bg=sininen] { --bg: #cfe2f7; }
 [data-bg=vihrea] { --bg: #d2ebd6; }
@@ -50,28 +50,28 @@
 [data-bg=metsa] { --bg: #0d3a24; }
 [data-bg=viini] { --bg: #4a0f22; }
 /* Nämä ovat aina tummia puhelimen tilasta riippumatta. */
-:root:is([data-bg=musta], [data-bg=yonsininen], [data-bg=metsa], [data-bg=viini], [data-bg=teema-metsa], [data-bg=teema-auringonlasku], [data-bg=teema-tahtitaivas], [data-bg=teema-revontulet]) {
+:root:is([data-bg=musta], [data-bg=yonsininen], [data-bg=metsa], [data-bg=viini], [data-bg=teema-metsa], [data-bg=teema-auringonlasku], [data-bg=teema-tahtitaivas], [data-bg=teema-vuoret], [data-bg=teema-revontulet]) {
   color-scheme: dark;
   --card: color-mix(in srgb, var(--bg), #fff 11%); --ink: #e9edf1; --muted: #b3bec9;
   --accent: #93bdff; --on-accent: #0c1a30; --danger: #ffa3a3;
 }
 /* Teemakuvat. Kuvalla on aina sama tummuus puhelimen tilasta riippumatta. */
-[data-bg=teema-metsa] { --bg: #143c34; --img: url("themes/metsa.svg"); }
-[data-bg=teema-auringonlasku] { --bg: #3b1a48; --img: url("themes/auringonlasku.svg"); }
-[data-bg=teema-tahtitaivas] { --bg: #0d1433; --img: url("themes/tahtitaivas.svg"); }
-[data-bg=teema-revontulet] { --bg: #0a1d2c; --img: url("themes/revontulet.svg"); }
-[data-bg=teema-meri] { --bg: #cdeaf3; --img: url("themes/meri.svg"); }
-[data-bg=teema-vuoret] { --bg: #d9e4ef; --img: url("themes/vuoret.svg"); }
-[data-bg=teema-talvi] { --bg: #dbe8f2; --img: url("themes/talvi.svg"); }
-[data-bg=teema-kukkaniitty] { --bg: #d3ebcf; --img: url("themes/kukkaniitty.svg"); }
-:root:is([data-bg=teema-meri], [data-bg=teema-vuoret], [data-bg=teema-talvi], [data-bg=teema-kukkaniitty]) {
+[data-bg=teema-metsa] { --bg: #26241f; --img: url("themes/metsa.webp"); --thumb: url("themes/metsa-pieni.webp"); --pos: 68%; }
+[data-bg=teema-auringonlasku] { --bg: #12303f; --img: url("themes/auringonlasku.webp"); --thumb: url("themes/auringonlasku-pieni.webp"); --pos: 50%; }
+[data-bg=teema-tahtitaivas] { --bg: #14202b; --img: url("themes/tahtitaivas.webp"); --thumb: url("themes/tahtitaivas-pieni.webp"); --pos: 62%; }
+[data-bg=teema-vuoret] { --bg: #0d2347; --img: url("themes/vuoret.webp"); --thumb: url("themes/vuoret-pieni.webp"); --pos: 46%; }
+[data-bg=teema-revontulet] { --bg: #141c33; --img: url("themes/revontulet.webp"); --thumb: url("themes/revontulet-pieni.webp"); --pos: 26%; }
+[data-bg=teema-meri] { --bg: #d3e9f2; --img: url("themes/meri.webp"); --thumb: url("themes/meri-pieni.webp"); --pos: 62%; }
+[data-bg=teema-talvi] { --bg: #e6e4e6; --img: url("themes/talvi.webp"); --thumb: url("themes/talvi-pieni.webp"); --pos: 40%; }
+[data-bg=teema-kukkaniitty] { --bg: #e0e5e6; --img: url("themes/kukkaniitty.webp"); --thumb: url("themes/kukkaniitty-pieni.webp"); --pos: 12%; }
+:root:is([data-bg=teema-meri], [data-bg=teema-talvi], [data-bg=teema-kukkaniitty]) {
   color-scheme: light;
   --card: #fff; --ink: #17202a; --muted: #4a5663;
   --accent: #174d9e; --on-accent: #fff; --danger: #96191f;
 }
 [data-bg^=teema-] body::before {
   content: ""; position: fixed; inset: 0; z-index: -1;
-  background: var(--img) center 70% / cover no-repeat;
+  background: var(--img) var(--pos) 65% / cover no-repeat;
 }
 /* Kuvan päällä oleva teksti saa oman pohjan, jotta se erottuu. */
 [data-bg^=teema-] :is(header, .actions) {
@@ -194,8 +194,10 @@ dialog > .bar { flex: none; padding: env(safe-area-inset-top) 16px 0; }
   background: var(--card); display: grid; justify-items: center; gap: 6px; font-size: 14px;
 }
 :is(#bgList, #themeList) button[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); font-weight: 600; }
-.swatch { width: 100%; height: 32px; border-radius: 8px; background: var(--bg) var(--img) center 62% / cover; border: 1px solid var(--line); }
+.swatch { width: 100%; height: 32px; border-radius: 8px; background: var(--bg) var(--thumb) center / cover; border: 1px solid var(--line); }
 #themeList .swatch { height: 96px; }
+#credits { font-size: 13px; margin-top: 10px; }
+#credits a { color: var(--accent); }
 #groupList { list-style: none; margin: 0 0 12px; padding: 0 12px; background: var(--card); border-radius: 14px; }
 #groupList li { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--line); min-height: 48px; }
 #groupList li:first-child { border-top: 0; }
