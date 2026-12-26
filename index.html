@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuitit</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kuitit">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>Kuitit</h1>
+    <button id="openSettings" class="plain">Asetukset</button>
+  </div>
+  <input id="search" type="search" placeholder="Hae kaupasta tai kuitin tekstistä" aria-label="Hae kuiteista" autocomplete="off">
+  <nav id="chips" aria-label="Ryhmät"></nav>
+</header>
+
+<main>
+  <p id="installHint" class="notice" hidden>Lisää sovellus ensin Koti-valikkoon: paina Safarissa Jaa-painiketta ja valitse <b>Lisää Koti-valikkoon</b>. Selaimeen tallennetut kuitit eivät siirry sinne.</p>
+  <div id="list"></div>
+</main>
+
+<div class="actions">
+  <label class="btn primary" id="cameraBtn">Kuvaa kuitti<input id="camera" type="file" accept="image/*" capture="environment"></label>
+  <label class="btn">Valitse kuvista<input id="library" type="file" accept="image/*" multiple></label>
+</div>
+
+<dialog id="detail" aria-label="Kuitti">
+  <div class="bar">
+    <button class="plain" id="deleteBtn">Poista</button>
+    <button class="plain strong" id="closeDetail">Valmis</button>
+  </div>
+  <div class="scroll">
+    <div class="tabs" role="group" aria-label="Näkymä">
+      <button id="tabImage" aria-pressed="true">Kuva</button>
+      <button id="tabText" aria-pressed="false">Teksti</button>
+    </div>
+    <div id="paneImage" class="photo"><button id="zoom" aria-label="Suurenna tai pienennä kuva"><img id="photo" alt="Kuva kuitista"></button></div>
+    <div id="paneText" hidden>
+      <textarea id="fText" class="receipt" spellcheck="false" aria-label="Kuitin teksti"></textarea>
+      <div class="row">
+        <button class="btn small" id="copyText">Kopioi teksti</button>
+        <button class="btn small" id="reread">Lue uudelleen</button>
+      </div>
+    </div>
+    <p id="status" role="status"></p>
+    <div class="form">
+      <label>Kauppa<input id="fStore" autocomplete="off"></label>
+      <label>Summa (€)<input id="fTotal" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>
+      <label>Päivä<input id="fDate" type="date"></label>
+      <label>Ryhmä<select id="fGroup"></select></label>
+      <label>Muistiinpano<input id="fNote" autocomplete="off"></label>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="settings" aria-label="Asetukset">
+  <div class="bar"><h2>Asetukset</h2><button class="plain strong" id="closeSettings">Valmis</button></div>
+  <div class="scroll">
+    <h3>Ryhmät</h3>
+    <ul id="groupList"></ul>
+    <button class="btn small" id="addGroup">Lisää ryhmä</button>
+    <h3>Varmuuskopio</h3>
+    <p>Kuitit ovat vain tässä puhelimessa. Jos poistat sovelluksen Koti-valikosta, kuititkin poistuvat. Tallenna siksi kopio välillä Tiedostot-appiin.</p>
+    <div class="row">
+      <button class="btn small" id="makeBackup">Tee varmuuskopio</button>
+      <button class="btn small primary" id="saveBackup" hidden>Tallenna tiedosto</button>
+      <label class="btn small">Palauta kopiosta<input id="restore" type="file" accept=".json,application/json"></label>
+    </div>
+    <p id="backupStatus" role="status"></p>
+  </div>
+</dialog>
+<div id="toast" role="alert" popover="manual"></div>
+</body>
+</html>
